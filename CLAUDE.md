@@ -1,0 +1,118 @@
+# Contexto del proyecto — tolei.dev
+
+Portfolio personal de **Leonel Gallo** (alias *Tolei*), analista de soporte tecnico en
+Thomson Reuters. Sitio estatico publicado en <https://tolei.dev>.
+
+- Repo: <https://github.com/SoyTolei/Portfolio-Laboral>
+- Rama de produccion: `main` (cada push despliega via GitHub Pages)
+- Idioma de trabajo: **espanol**
+
+## Stack
+
+HTML, CSS y JavaScript vanilla. **Sin build, sin frameworks, sin dependencias npm.**
+Si una libreria parece necesaria, proponerlo antes: la decision tomada es mantenerlo vanilla.
+
+Para probar en local:
+
+```bash
+npx --yes serve .
+```
+
+## Estructura
+
+| Ruta | Que es |
+| --- | --- |
+| `index.html` | Pagina principal: hero, `#about`, `#experience`, `#projects`, `#contact` |
+| `style.css` | Todos los estilos del sitio y de la pagina de CV |
+| `main.js` | Nav, shimmer de pixeles del avatar, i18n y tema |
+| `cv.html` | Visor del CV dentro del sitio (`cv-en.html` redirige a `cv.html?lang=en`) |
+| `carta/` | Pieza aparte: carta de cumpleanos interactiva, con su propio CSS y JS |
+| `assets/` | Imagenes, logos, avatar, PDFs del CV y previews |
+| `generate_cv.py` | **Desactivado a proposito.** Ver seccion CV |
+| `.github/workflows/pages.yml` | Deploy automatico a GitHub Pages |
+
+`main.js` esta dividido en bloques comentados: `/* ── Nav ── */`,
+`/* ── Avatar pixel shimmer ── */`, `/* ── i18n ── */` y `/* ── Theme ── */`.
+
+## Estetica
+
+Estilo neo-brutalista con terminal: bordes marcados, sombras duras (sin blur),
+tipografia bold y un unico color de acento naranja.
+
+Todo sale de custom properties definidas al inicio de `style.css`, con un bloque
+`:root` para dark y `[data-theme="light"]` para light. **Nunca hardcodear colores,
+sombras ni radios**: usar los tokens.
+
+- Acento: `--accent` (`#F35C19` en dark, `#d94e10` en light)
+- Sombras: `--shadow-sm`, `--shadow`, `--shadow-lg` (offsets solidos, tipo `2px 2px 0`)
+- Tipografias: `--font` (IBM Plex Sans), `--display` (Archivo), `--mono` (IBM Plex Mono)
+- Borde estandar: `var(--stroke) solid var(--ink)`
+
+Los dos temas se mantienen a la par: si se agrega algo con color propio, revisar
+que se vea bien en dark y en light.
+
+## Tema claro / oscuro
+
+El tema vive en el atributo `data-theme` del `<html>`, se persiste en
+`localStorage` bajo la clave `tolei-portfolio-theme` y el default es **dark**.
+Hay un script inline en el `<head>` que lo aplica antes del primer render para
+evitar el flash de tema equivocado; si se crea una pagina nueva, hay que copiarlo.
+
+## i18n (ES / EN)
+
+Los textos traducibles llevan `data-i18n="clave"` en el HTML, y los diccionarios
+`es` y `en` estan en la seccion i18n de `main.js`. El idioma se guarda en
+`localStorage`.
+
+**Regla importante:** cualquier texto visible que se agregue necesita su clave en
+**los dos diccionarios**. Si falta una, el toggle de idioma deja texto a medias.
+
+## CV
+
+Los PDF de `assets/cv/` son **la fuente de verdad** y estan hechos a mano en una
+herramienta de diseno. No regenerarlos ni pisarlos.
+
+- Claro: `leonel-gallo-2026.pdf`, `leonel-gallo-2026-en.pdf`
+- Oscuro: `Leonel_Gallo_CV_Dark.pdf`, `Leonel_Gallo_CV_EN_Dark.pdf`
+
+`generate_cv.py` esta desactivado a proposito (corta con `SystemExit`): en su
+momento regeneraba los PDF desde HTML y destruyo el diseno. Dejarlo asi.
+
+La vista previa de `cv.html` usa PNG prerenderizados en `assets/cv/preview/`, con
+el patron `{es|en}-{light|dark}-{1|2}.png`. Se intento con PDF.js y renderizaba mal
+la version en espanol, por eso las imagenes. Si cambia un PDF, hay que exportar de
+nuevo esos PNG.
+
+## Contacto: detalle a no "corregir"
+
+En la seccion de contacto el texto visible es `leonelgallo@gmail.com` pero el
+`mailto:` real apunta a `leord.gallo@gmail.com`. Es intencional, para que los
+scrapers no levanten la direccion que se usa de verdad. No unificarlos.
+
+## Git
+
+Commits con la identidad personal:
+
+```
+Tolei <soytolei@gmail.com>
+```
+
+- **Nunca** commitear ni pushear con la cuenta laboral (`LeonelGalloTR`). Este repo
+  es solo de la cuenta personal `SoyTolei`.
+- **No agregar trailers `Co-authored-by:`.** La historia se reescribio para
+  sacarlos y se quiere mantener limpia.
+- Mensajes: una linea, en espanol, en infinitivo y **sin tildes ni enies**.
+  Ejemplos reales: `Agregar ST2 Chile a la suite del portfolio.`,
+  `Limpiar CSS duplicado de la pagina CV.`
+- Cuerpo del commit solo si hace falta explicar el *por que* de una decision.
+
+Push a `main` dispara el deploy, asi que conviene confirmar con Leonel antes de
+publicar, salvo que haya pedido explicitamente que se publique.
+
+## Cosas que no se tocan sin preguntar
+
+- Los PDF de CV y `generate_cv.py`
+- El truco del email en contacto
+- La carpeta `carta/`, que es una pieza independiente con su propia logica
+- Reemplazar vanilla JS por un framework
+- La identidad visual (naranja + sombras duras); se aceptan ajustes, no rediseños
