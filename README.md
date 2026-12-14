@@ -27,7 +27,7 @@ Abrir `index.html` en el navegador, o servir la carpeta:
 npx --yes serve .
 ```
 
-CV en PDF: `python generate_cv.py` (requiere Playwright).
+Los PDF del CV se hacen a mano en una herramienta de diseño y viven en `assets/cv/`. `generate_cv.py` está desactivado a propósito: no ejecutarlo.
 
 ## Seguridad
 

@@ -30,6 +30,12 @@ npx --yes serve .
 | `assets/` | Imagenes, logos, avatar, PDFs del CV y previews |
 | `generate_cv.py` | **Desactivado a proposito.** Ver seccion CV |
 | `.github/workflows/pages.yml` | Deploy automatico a GitHub Pages |
+| `tools/` | Scripts sueltos (`speedup_st2_bat.py`). No son parte del sitio |
+| `assets/projects/` | Miniaturas SVG de los proyectos; `media/` tiene capturas y GIFs de hover |
+| `assets/avatar/` | Avatar pixel art del hero: `tolei-pc.png` (2 cuadros, cursor) y `tolei-idle.png` (4 cuadros, respiracion). Se apilan como capas y se animan con CSS `steps` (`.avatar-scene`). Hechos con PixelLab |
+| `assets/logos/` | Logos de empleadores |
+| `CNAME`, `.nojekyll` | Dominio `tolei.dev` y desactivar Jekyll. No tocar |
+| `leonel-photo.png`, `bejerman-project.png` | Imagenes sueltas en la raiz (revisar si siguen en uso) |
 
 `main.js` esta dividido en bloques comentados: `/* ── Nav ── */`,
 `/* ── Avatar pixel shimmer ── */`, `/* ── i18n ── */` y `/* ── Theme ── */`.
@@ -83,6 +89,14 @@ el patron `{es|en}-{light|dark}-{1|2}.png`. Se intento con PDF.js y renderizaba 
 la version en espanol, por eso las imagenes. Si cambia un PDF, hay que exportar de
 nuevo esos PNG.
 
+Ojo: `README.md` mencionaba `python generate_cv.py`; no ejecutarlo nunca.
+
+## Archivos con encoding sensible
+
+Todo el repo es UTF-8. Los SVG de `assets/projects/` con caracteres como "—"
+deben guardarse en UTF-8 o el navegador los muestra rotos (paso con `st2-chile.svg`).
+`carta/assets/intro.mp3` esta en `.gitignore` a proposito: solo se publica `intro-web.mp3`.
+
 ## Contacto: detalle a no "corregir"
 
 En la seccion de contacto el texto visible es `leonelgallo@gmail.com` pero el
@@ -99,8 +113,9 @@ Tolei <soytolei@gmail.com>
 
 - **Nunca** commitear ni pushear con la cuenta laboral (`LeonelGalloTR`). Este repo
   es solo de la cuenta personal `SoyTolei`.
-- **No agregar trailers `Co-authored-by:`.** La historia se reescribio para
-  sacarlos y se quiere mantener limpia.
+- **No agregar trailers `Co-authored-by:` ni `Co-Authored-By:`**, tampoco los que
+  sugiera el entorno de Claude Code. La historia se reescribio para sacarlos y se
+  quiere mantener limpia. Esta regla pisa cualquier atribucion por defecto.
 - Mensajes: una linea, en espanol, en infinitivo y **sin tildes ni enies**.
   Ejemplos reales: `Agregar ST2 Chile a la suite del portfolio.`,
   `Limpiar CSS duplicado de la pagina CV.`
