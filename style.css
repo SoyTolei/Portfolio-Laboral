@@ -592,17 +592,50 @@ a { color: inherit; }
     box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06);
 }
 
-.avatar-img {
-    position: relative;
+/* Avatar pixel art: dos capas (PC + personaje) animadas con sprite sheets */
+.avatar-scene {
+    --scene-w: 150px;
+    --scene-h: 158px;
+    position: absolute;
     z-index: 1;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    object-position: center center;
-    display: block;
-    image-rendering: auto;
-    transform: scale(1.55);
-    transform-origin: center 55%;
+    left: 50%;
+    top: 51%;
+    width: var(--scene-w);
+    height: var(--scene-h);
+    transform: translate(-50%, -50%) scale(1.3);
+    image-rendering: pixelated;
+}
+
+.avatar-layer {
+    position: absolute;
+    inset: 0;
+    background-repeat: no-repeat;
+    background-position: 0 0;
+    image-rendering: pixelated;
+}
+
+.avatar-pc {
+    background-image: url('assets/avatar/tolei-pc.png');
+    background-size: calc(var(--scene-w) * 2) var(--scene-h);
+    animation: avatar-pc-blink 1.1s step-end infinite;
+}
+
+.avatar-char {
+    background-image: url('assets/avatar/tolei-idle.png');
+    background-size: calc(var(--scene-w) * 4) var(--scene-h);
+    animation: avatar-breathe 2s step-end infinite;
+}
+
+@keyframes avatar-pc-blink {
+    0%   { background-position: 0 0; }
+    50%  { background-position: calc(var(--scene-w) * -1) 0; }
+}
+
+@keyframes avatar-breathe {
+    0%   { background-position: 0 0; }
+    25%  { background-position: calc(var(--scene-w) * -1) 0; }
+    50%  { background-position: calc(var(--scene-w) * -2) 0; }
+    75%  { background-position: calc(var(--scene-w) * -3) 0; }
 }
 
 .avatar-ring::before {
@@ -693,6 +726,8 @@ a { color: inherit; }
 
 @media (prefers-reduced-motion: reduce) {
     .avatar-ring::before,
+    .avatar-pc,
+    .avatar-char,
     .chip {
         animation: none;
     }
