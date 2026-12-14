@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
   <rect width="640" height="360" fill="#0F0F0F"/>
   <rect x="32" y="32" width="576" height="296" rx="12" fill="#141414" stroke="rgba(255,255,255,0.1)"/>
-  <text x="56" y="72" fill="#E8E4DD" font-family="system-ui,sans-serif" font-size="20" font-weight="700">ST2 · Backups Chile</text>
-  <text x="56" y="96" fill="#737373" font-family="system-ui,sans-serif" font-size="12">LpContab · LpRemu · SQL Server</text>
+  <text x="56" y="72" fill="#E8E4DD" font-family="system-ui,sans-serif" font-size="20" font-weight="700">ST2 Â· Backups Chile</text>
+  <text x="56" y="96" fill="#737373" font-family="system-ui,sans-serif" font-size="12">LpContab Â· LpRemu Â· SQL Server</text>
   <rect x="56" y="116" width="360" height="72" rx="8" fill="#1A1A1A" stroke="rgba(255,255,255,0.06)"/>
   <text x="72" y="140" fill="#737373" font-family="system-ui,sans-serif" font-size="10">SERVIDOR</text>
   <text x="72" y="164" fill="#E8E4DD" font-family="monospace" font-size="13">LOCALHOST\SQLEXPRESS</text>
@@ -10,9 +10,9 @@
   <text x="508" y="148" text-anchor="middle" fill="#737373" font-family="system-ui,sans-serif" font-size="10">CHILE</text>
   <text x="508" y="168" text-anchor="middle" fill="#F35C19" font-family="system-ui,sans-serif" font-size="14" font-weight="700">CL</text>
   <rect x="56" y="208" width="248" height="44" rx="8" fill="#1A1A1A" stroke="rgba(243,92,25,0.35)"/>
-  <text x="72" y="235" fill="#E8E4DD" font-family="system-ui,sans-serif" font-size="13">LpContab · Contabilidad</text>
+  <text x="72" y="235" fill="#E8E4DD" font-family="system-ui,sans-serif" font-size="13">LpContab Â· Contabilidad</text>
   <rect x="320" y="208" width="248" height="44" rx="8" fill="#1A1A1A" stroke="rgba(243,92,25,0.35)"/>
-  <text x="336" y="235" fill="#E8E4DD" font-family="system-ui,sans-serif" font-size="13">LpRemu · Remuneraciones</text>
+  <text x="336" y="235" fill="#E8E4DD" font-family="system-ui,sans-serif" font-size="13">LpRemu Â· Remuneraciones</text>
   <rect x="56" y="272" width="200" height="36" rx="8" fill="#F35C19"/>
   <text x="156" y="295" text-anchor="middle" fill="#090909" font-family="system-ui,sans-serif" font-size="12" font-weight="600">Backup de Bases</text>
   <rect x="272" y="272" width="160" height="36" rx="8" fill="#1C1C1C" stroke="rgba(255,255,255,0.12)"/>
