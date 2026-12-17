@@ -197,23 +197,35 @@ function initNavSpy() {
 
 function initWorkHoverPreviews() {
     document.querySelectorAll('.work-thumb--hover').forEach(thumb => {
-        const img = thumb.querySelector('.work-thumb__preview img[data-src]');
-        if (!img) return;
+        const media = thumb.querySelector('.work-thumb__preview [data-src]');
+        if (!media) return;
+        const isVideo = media.tagName === 'VIDEO';
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
         const loadPreview = () => {
-            if (img.dataset.loaded) return;
-            img.dataset.loaded = 'true';
+            if (media.dataset.loaded) return;
+            media.dataset.loaded = 'true';
 
             const markReady = () => thumb.classList.add('work-thumb--ready');
-            img.addEventListener('load', markReady, { once: true });
-            img.addEventListener('error', markReady, { once: true });
-            img.src = img.dataset.src;
+            media.addEventListener(isVideo ? 'loadeddata' : 'load', markReady, { once: true });
+            media.addEventListener('error', markReady, { once: true });
+            media.src = media.dataset.src;
 
-            if (img.complete && img.naturalWidth > 0) markReady();
+            if (isVideo) media.load();
+            else if (media.complete && media.naturalWidth > 0) markReady();
         };
 
         thumb.addEventListener('mouseenter', loadPreview);
         thumb.addEventListener('focusin', loadPreview);
+
+        if (isVideo && !reduced) {
+            const play = () => { loadPreview(); media.play().catch(() => {}); };
+            const stop = () => { media.pause(); media.currentTime = 0; };
+            thumb.addEventListener('mouseenter', play);
+            thumb.addEventListener('focusin', play);
+            thumb.addEventListener('mouseleave', stop);
+            thumb.addEventListener('focusout', stop);
+        }
     });
 }
 
@@ -303,6 +315,8 @@ const translations = {
         proj_game_title: 'Referral Runner',
         proj_game_badge: 'Personal',
         proj_game_p1: 'Runner en el navegador inspirado en el dino de Chrome, ambientado en la oficina: pasillo, mails, tickets y reuniones. JavaScript y Canvas 2D.',
+        proj_bej_title: 'ST² Bejermancia',
+        proj_bej_p1: 'RPG de combate automático en pixel art, dentro de la suite ST2: armá tu equipo, mejorá el equipamiento y avanzá por 6 actos y 4 dificultades, con ranking. Sin cuenta: solo un nombre.',
         contact_eyebrow: '// contacto',
         contact_title: 'Contacto',
         contact_subtitle: 'Consultas técnicas, herramientas de soporte u oportunidades en IT.',
@@ -394,6 +408,8 @@ const translations = {
         proj_game_title: 'Referral Runner',
         proj_game_badge: 'Personal',
         proj_game_p1: 'Browser runner inspired by Chrome\'s dino game, set in the office: hallway, emails, tickets and meetings. JavaScript and Canvas 2D.',
+        proj_bej_title: 'ST² Bejermancia',
+        proj_bej_p1: 'Pixel-art auto-battler RPG inside the ST2 suite: build your party, upgrade gear and push through 6 acts and 4 difficulties, with a ranking. No account needed: just a name.',
         contact_eyebrow: '// contact',
         contact_title: 'Contact',
         contact_subtitle: 'Technical queries, support tooling or IT opportunities.',

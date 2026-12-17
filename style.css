@@ -594,15 +594,15 @@ a { color: inherit; }
 
 /* Avatar pixel art: dos capas (PC + personaje) animadas con sprite sheets */
 .avatar-scene {
-    --scene-w: 150px;
-    --scene-h: 158px;
+    --scene-w: 152px;
+    --scene-h: 191px;
     position: absolute;
     z-index: 1;
     left: 50%;
     top: 51%;
     width: var(--scene-w);
     height: var(--scene-h);
-    transform: translate(-50%, -50%) scale(1.3);
+    transform: translate(-50%, -50%) scale(1);
     image-rendering: pixelated;
 }
 
@@ -1219,7 +1219,7 @@ a { color: inherit; }
     overflow: hidden;
 }
 
-.work-thumb--hover .work-thumb__preview img {
+.work-thumb--hover .work-thumb__preview :is(img, video) {
     width: 100%;
     height: 100%;
     object-fit: contain;
@@ -1238,22 +1238,22 @@ a { color: inherit; }
     transform: scale(2.15);
 }
 
-.work-thumb--game.work-thumb--hover .work-thumb__preview img {
+.work-thumb--game.work-thumb--hover .work-thumb__preview :is(img, video) {
     object-fit: contain;
     background: #0e0e0c;
 }
 
-[data-theme="light"] .work-thumb--game.work-thumb--hover .work-thumb__preview img {
+[data-theme="light"] .work-thumb--game.work-thumb--hover .work-thumb__preview :is(img, video) {
     background: #1a1a18;
 }
 
-.work-thumb--hover:has(.work-thumb__preview img).work-thumb--ready:hover .work-thumb__cover,
-.work-thumb--hover:has(.work-thumb__preview img).work-thumb--ready:focus-visible .work-thumb__cover {
+.work-thumb--hover:has(.work-thumb__preview :is(img, video)).work-thumb--ready:hover .work-thumb__cover,
+.work-thumb--hover:has(.work-thumb__preview :is(img, video)).work-thumb--ready:focus-visible .work-thumb__cover {
     opacity: 0;
 }
 
-.work-thumb--hover:has(.work-thumb__preview img).work-thumb--ready:hover .work-thumb__preview,
-.work-thumb--hover:has(.work-thumb__preview img).work-thumb--ready:focus-visible .work-thumb__preview {
+.work-thumb--hover:has(.work-thumb__preview :is(img, video)).work-thumb--ready:hover .work-thumb__preview,
+.work-thumb--hover:has(.work-thumb__preview :is(img, video)).work-thumb--ready:focus-visible .work-thumb__preview {
     opacity: 1;
 }
 
