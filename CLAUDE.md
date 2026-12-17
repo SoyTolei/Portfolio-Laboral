@@ -31,8 +31,8 @@ npx --yes serve .
 | `generate_cv.py` | **Desactivado a proposito.** Ver seccion CV |
 | `.github/workflows/pages.yml` | Deploy automatico a GitHub Pages |
 | `tools/` | Scripts sueltos (`speedup_st2_bat.py`). No son parte del sitio |
-| `assets/projects/` | Miniaturas SVG de los proyectos; `media/` tiene capturas y GIFs de hover |
-| `assets/avatar/` | Avatar pixel art del hero: `tolei-pc.png` (2 cuadros, cursor) y `tolei-idle.png` (4 cuadros, respiracion). Se apilan como capas y se animan con CSS `steps` (`.avatar-scene`). Hechos con PixelLab |
+| `assets/projects/` | Miniaturas SVG de los proyectos; `media/` tiene portadas y videos `.mp4` de hover (`<video data-src>`, no GIF: pesaban ~41 MB) |
+| `assets/avatar/` | Avatar pixel art del hero (personaje basado en la ilustracion de Leonel + PC retro): `tolei-pc.png` (2 cuadros, cursor) y `tolei-idle.png` (4 cuadros, respiracion). Se apilan como capas y se animan con CSS `steps` (`.avatar-scene`). Hechos con PixelLab |
 | `assets/logos/` | Logos de empleadores |
 | `CNAME`, `.nojekyll` | Dominio `tolei.dev` y desactivar Jekyll. No tocar |
 | `leonel-photo.png`, `bejerman-project.png` | Imagenes sueltas en la raiz (revisar si siguen en uso) |
