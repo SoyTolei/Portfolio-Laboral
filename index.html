@@ -32,8 +32,11 @@
     <header class="site-header" id="navbar">
         <div class="wrap header-inner">
             <a href="#" class="brand">
-                <span class="brand-mark">tolei</span>
-                <span class="brand-sub" data-i18n="logo_sub">leonel gallo</span>
+                <img class="brand-icon" src="favicon-32.png" alt="" width="36" height="36">
+                <span class="brand-text">
+                    <span class="brand-mark">tolei</span>
+                    <span class="brand-sub" data-i18n="logo_sub">leonel gallo</span>
+                </span>
             </a>
             <button class="nav-toggle" aria-label="Menú" aria-expanded="false">
                 <span></span><span></span>
@@ -41,8 +44,8 @@
             <div class="header-end">
                 <nav class="site-nav" aria-label="Principal">
                     <a href="#about" class="nav-link" data-i18n="nav_about">Perfil</a>
-                    <a href="#experience" class="nav-link" data-i18n="nav_experience">Trayectoria</a>
                     <a href="#projects" class="nav-link" data-i18n="nav_projects">Proyectos</a>
+                    <a href="#experience" class="nav-link" data-i18n="nav_experience">Trayectoria</a>
                     <a href="#contact" class="nav-link" data-i18n="nav_contact">Contacto</a>
                 </nav>
                 <div class="header-utils">
@@ -93,6 +96,7 @@
                             <span class="avatar-scene" role="img" aria-label="Leonel Gallo — Tolei">
                                 <span class="avatar-layer avatar-pc"></span>
                                 <span class="avatar-layer avatar-char"></span>
+                                <span class="avatar-layer avatar-spin"></span>
                             </span>
                         </span>
                     </div>
@@ -126,92 +130,7 @@
             </div>
         </section>
 
-        <section id="experience" class="block block--alt">
-            <div class="wrap">
-                <header class="block-head">
-                    <p class="block-eyebrow" data-i18n="exp_eyebrow">// carrera</p>
-                    <h2 class="block-title" data-i18n="exp_title">Trayectoria</h2>
-                </header>
-                <ol class="exp-list">
-                    <li class="exp-row exp-row--now">
-                        <div class="exp-meta">
-                            <div class="exp-brand">
-                                <a href="https://www.linkedin.com/company/thomson-reuters-argentina/" class="exp-logo-link" target="_blank" rel="noopener noreferrer" aria-label="Thomson Reuters en LinkedIn">
-                                    <img src="assets/logos/thomson-reuters.png" alt="" class="exp-logo exp-logo--tr" width="40" height="40" loading="lazy">
-                                </a>
-                                <span class="exp-org">Thomson Reuters</span>
-                            </div>
-                            <time>2023 — <span data-i18n="exp_present">hoy</span></time>
-                        </div>
-                        <div class="exp-body">
-                            <h3 data-i18n="exp_tr_title">Analista de Soporte Técnico</h3>
-                            <ul>
-                                <li data-i18n="exp_tr_b1">Soporte técnico de Bejerman a empresas y estudios contables: incidentes, instalaciones y consultas.</li>
-                                <li data-i18n="exp_tr_b2">SQL Server en producción: bases, backups, scripts y trazas.</li>
-                                <li data-i18n="exp_tr_b3">Diseño y mantenimiento de ST2, la suite que usa la mesa de ayuda día a día.</li>
-                            </ul>
-                        </div>
-                    </li>
-                    <li class="exp-row">
-                        <div class="exp-meta">
-                            <div class="exp-brand">
-                                <a href="https://www.linkedin.com/company/9z-team" class="exp-logo-link" target="_blank" rel="noopener noreferrer" aria-label="9z Team en LinkedIn">
-                                    <img src="assets/logos/9z.png" alt="" class="exp-logo exp-logo--9z" width="40" height="40" loading="lazy">
-                                </a>
-                                <span class="exp-org">9z · Globant</span>
-                            </div>
-                            <time>2020 — 2023</time>
-                        </div>
-                        <div class="exp-body">
-                            <h3 data-i18n="exp_9z_title">DBA & IT Support</h3>
-                            <ul>
-                                <li data-i18n="exp_9z_b1">SQL y servidores para plataforma de gaming competitivo.</li>
-                                <li data-i18n="exp_9z_b2">Usuarios VIP, monitoreo y disponibilidad.</li>
-                                <li data-i18n="exp_9z_b3">Coordinación con operaciones en entornos de alta carga.</li>
-                            </ul>
-                        </div>
-                    </li>
-                    <li class="exp-row">
-                        <div class="exp-meta">
-                            <div class="exp-brand">
-                                <a href="https://www.linkedin.com/company/gms-sa/" class="exp-logo-link" target="_blank" rel="noopener noreferrer" aria-label="GMS SA en LinkedIn">
-                                    <img src="assets/logos/gms.png" alt="" class="exp-logo exp-logo--gms" width="40" height="40" loading="lazy">
-                                </a>
-                                <span class="exp-org">GMS SA</span>
-                            </div>
-                            <time>2020 — 2023</time>
-                        </div>
-                        <div class="exp-body">
-                            <h3 data-i18n="exp_gms_title">Data Entry Specialist</h3>
-                            <ul>
-                                <li data-i18n="exp_gms_b1">Ingreso y validación de datos con alta precisión.</li>
-                                <li data-i18n="exp_gms_b2">Control de consistencia en bases operativas.</li>
-                            </ul>
-                        </div>
-                    </li>
-                    <li class="exp-row">
-                        <div class="exp-meta">
-                            <div class="exp-brand">
-                                <a href="https://www.linkedin.com/company/brinksargentina/" class="exp-logo-link" target="_blank" rel="noopener noreferrer" aria-label="Brink's Argentina en LinkedIn">
-                                    <img src="assets/logos/brinks.png" alt="" class="exp-logo exp-logo--brinks" width="40" height="40" loading="lazy">
-                                </a>
-                                <span class="exp-org">Brink's Argentina</span>
-                            </div>
-                            <time>2019 — 2020</time>
-                        </div>
-                        <div class="exp-body">
-                            <h3 data-i18n="exp_brinks_title">Data Entry</h3>
-                            <ul>
-                                <li data-i18n="exp_brinks_b1">Carga y control de documentación operativa.</li>
-                                <li data-i18n="exp_brinks_b2">Validación de registros y conciliación de información.</li>
-                            </ul>
-                        </div>
-                    </li>
-                </ol>
-            </div>
-        </section>
-
-        <section id="projects" class="block">
+        <section id="projects" class="block block--alt">
             <div class="wrap">
                 <header class="block-head">
                     <p class="block-eyebrow" data-i18n="projects_eyebrow">// builds</p>
@@ -306,6 +225,26 @@
                         <div class="work-body">
                             <div class="work-top">
                                 <div class="work-meta">
+                                    <a href="https://st2.tolei.dev/bejermancia" class="work-link" target="_blank" rel="noopener noreferrer" data-i18n="link_play">jugar ↗</a>
+                                </div>
+                                <h4 data-i18n="proj_bej_title">ST² Bejermancia</h4>
+                            </div>
+                            <p data-i18n="proj_bej_p1">RPG idle de combate automático en pixel art, dentro de la suite ST2: armás un grupo de hasta 3 héroes (8 clases, de caballero y hechicera a cocinero y pescador) que pelea solo mientras progresás. Hecho a mano en JavaScript, sin motor ni librerías: unas 9.500 líneas sobre Canvas 2D.</p>
+                            <p data-i18n="proj_bej_p2">240 stages en 4 dificultades (Normal, Pesadilla, Infierno y Tormento), 6 actos por dificultad con jefes y un acto final secreto. Botín en 10 rarezas con afijos y equipamiento por ranura, mascotas, habilidades y progreso offline de hasta 8 horas. Escenas de historia con voz, música y efectos generados con IA, y ranking online: sin cuenta, solo un nombre.</p>
+                            <p class="work-stack">JavaScript (ES modules) · Canvas 2D · Web Audio · ASP.NET Core (ranking)</p>
+                        </div>
+                        <a class="work-thumb work-thumb--hover work-thumb--game" href="https://st2.tolei.dev/bejermancia" target="_blank" rel="noopener noreferrer" aria-label="ST² Bejermancia">
+                            <img class="work-thumb__cover" src="assets/projects/media/bejermancia.webp" alt="ST² Bejermancia" loading="lazy">
+                            <span class="work-thumb__preview" aria-hidden="true">
+                                <video data-src="assets/projects/media/bejermancia-hover.mp4" muted loop playsinline preload="none"></video>
+                            </span>
+                        </a>
+                    </article>
+
+                    <article class="work-item work-item--featured">
+                        <div class="work-body">
+                            <div class="work-top">
+                                <div class="work-meta">
                                     <a href="https://referralrunner.tolei.dev" class="work-link" target="_blank" rel="noopener noreferrer" data-i18n="link_play">jugar ↗</a>
                                 </div>
                                 <h4 data-i18n="proj_game_title">Referral Runner</h4>
@@ -321,25 +260,92 @@
                         </a>
                     </article>
 
-                    <article class="work-item work-item--featured">
-                        <div class="work-body">
-                            <div class="work-top">
-                                <div class="work-meta">
-                                    <a href="https://st2.tolei.dev/bejermancia" class="work-link" target="_blank" rel="noopener noreferrer" data-i18n="link_play">jugar ↗</a>
-                                </div>
-                                <h4 data-i18n="proj_bej_title">ST² Bejermancia</h4>
-                            </div>
-                            <p data-i18n="proj_bej_p1">RPG de combate automático en pixel art, dentro de la suite ST2: armá tu equipo, mejorá el equipamiento y avanzá por 6 actos y 4 dificultades, con ranking. Sin cuenta: solo un nombre.</p>
-                            <p class="work-stack">JavaScript · Canvas 2D · Web Audio</p>
-                        </div>
-                        <a class="work-thumb work-thumb--hover work-thumb--game" href="https://st2.tolei.dev/bejermancia" target="_blank" rel="noopener noreferrer" aria-label="ST² Bejermancia">
-                            <img class="work-thumb__cover" src="assets/projects/media/bejermancia.webp" alt="ST² Bejermancia" loading="lazy">
-                            <span class="work-thumb__preview" aria-hidden="true">
-                                <video data-src="assets/projects/media/bejermancia-hover.mp4" muted loop playsinline preload="none"></video>
-                            </span>
-                        </a>
-                    </article>
                 </div>
+            </div>
+        </section>
+
+        <section id="experience" class="block">
+            <div class="wrap">
+                <header class="block-head">
+                    <p class="block-eyebrow" data-i18n="exp_eyebrow">// carrera</p>
+                    <h2 class="block-title" data-i18n="exp_title">Trayectoria</h2>
+                </header>
+                <ol class="exp-list">
+                    <li class="exp-row exp-row--now">
+                        <div class="exp-meta">
+                            <div class="exp-brand">
+                                <a href="https://www.linkedin.com/company/thomson-reuters-argentina/" class="exp-logo-link" target="_blank" rel="noopener noreferrer" aria-label="Thomson Reuters en LinkedIn">
+                                    <img src="assets/logos/thomson-reuters.png" alt="" class="exp-logo exp-logo--tr" width="40" height="40" loading="lazy">
+                                </a>
+                                <span class="exp-org">Thomson Reuters</span>
+                            </div>
+                            <time>2023 — <span data-i18n="exp_present">hoy</span></time>
+                        </div>
+                        <div class="exp-body">
+                            <h3 data-i18n="exp_tr_title">Analista de Soporte Técnico</h3>
+                            <ul>
+                                <li data-i18n="exp_tr_b1">Soporte técnico de Bejerman a empresas y estudios contables: incidentes, instalaciones y consultas.</li>
+                                <li data-i18n="exp_tr_b2">SQL Server en producción: bases, backups, scripts y trazas.</li>
+                                <li data-i18n="exp_tr_b3">Diseño y mantenimiento de ST2, la suite que usa la mesa de ayuda día a día.</li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="exp-row">
+                        <div class="exp-meta">
+                            <div class="exp-brand">
+                                <a href="https://www.linkedin.com/company/9z-team" class="exp-logo-link" target="_blank" rel="noopener noreferrer" aria-label="9z Team en LinkedIn">
+                                    <img src="assets/logos/9z.png" alt="" class="exp-logo exp-logo--9z" width="40" height="40" loading="lazy">
+                                </a>
+                                <span class="exp-org">9z · Globant</span>
+                            </div>
+                            <time>2020 — 2023</time>
+                        </div>
+                        <div class="exp-body">
+                            <h3 data-i18n="exp_9z_title">DBA & IT Support</h3>
+                            <ul>
+                                <li data-i18n="exp_9z_b1">SQL y servidores para plataforma de gaming competitivo.</li>
+                                <li data-i18n="exp_9z_b2">Usuarios VIP, monitoreo y disponibilidad.</li>
+                                <li data-i18n="exp_9z_b3">Coordinación con operaciones en entornos de alta carga.</li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="exp-row">
+                        <div class="exp-meta">
+                            <div class="exp-brand">
+                                <a href="https://www.linkedin.com/company/gms-sa/" class="exp-logo-link" target="_blank" rel="noopener noreferrer" aria-label="GMS SA en LinkedIn">
+                                    <img src="assets/logos/gms.png" alt="" class="exp-logo exp-logo--gms" width="40" height="40" loading="lazy">
+                                </a>
+                                <span class="exp-org">GMS SA</span>
+                            </div>
+                            <time>2020 — 2023</time>
+                        </div>
+                        <div class="exp-body">
+                            <h3 data-i18n="exp_gms_title">Data Entry Specialist</h3>
+                            <ul>
+                                <li data-i18n="exp_gms_b1">Ingreso y validación de datos con alta precisión.</li>
+                                <li data-i18n="exp_gms_b2">Control de consistencia en bases operativas.</li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="exp-row">
+                        <div class="exp-meta">
+                            <div class="exp-brand">
+                                <a href="https://www.linkedin.com/company/brinksargentina/" class="exp-logo-link" target="_blank" rel="noopener noreferrer" aria-label="Brink's Argentina en LinkedIn">
+                                    <img src="assets/logos/brinks.png" alt="" class="exp-logo exp-logo--brinks" width="40" height="40" loading="lazy">
+                                </a>
+                                <span class="exp-org">Brink's Argentina</span>
+                            </div>
+                            <time>2019 — 2020</time>
+                        </div>
+                        <div class="exp-body">
+                            <h3 data-i18n="exp_brinks_title">Data Entry</h3>
+                            <ul>
+                                <li data-i18n="exp_brinks_b1">Carga y control de documentación operativa.</li>
+                                <li data-i18n="exp_brinks_b2">Validación de registros y conciliación de información.</li>
+                            </ul>
+                        </div>
+                    </li>
+                </ol>
             </div>
         </section>
 

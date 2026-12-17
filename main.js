@@ -3,6 +3,10 @@ document.addEventListener('DOMContentLoaded', () => {
     initNavSpy();
     initWorkHoverPreviews();
     initAvatarPixels();
+    initAvatarSpin();
+    initTitleScramble();
+    initCardSpotlight();
+    initClickSpark();
 });
 
 /* ── Nav ── */
@@ -178,6 +182,100 @@ function initAvatarPixels() {
     build();
 }
 
+/* ── Avatar spin ── */
+// El personaje da una vuelta al cargar y cada vez que se pasa el mouse por el avatar.
+function initAvatarSpin() {
+    const scene = document.querySelector('.avatar-scene');
+    const trigger = document.querySelector('.hero-visual');
+    if (!scene || !trigger) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const SPIN_MS = 1200;
+    function spin() {
+        if (scene.classList.contains('is-spinning')) return;
+        scene.classList.add('is-spinning');
+        setTimeout(() => scene.classList.remove('is-spinning'), SPIN_MS + 50);
+    }
+
+    trigger.addEventListener('pointerenter', spin);
+    setTimeout(spin, 600);
+}
+
+/* ── Efectos (ideas de React Bits, reescritas en vanilla) ── */
+// Scramble: los titulos de seccion se "descifran" al entrar en pantalla (ver Decrypted Text).
+function initTitleScramble() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const GLYPHS = '01<>/_#$%&=+*';
+    const STEPS = 16;
+
+    function scramble(el) {
+        const finalText = el.textContent;
+        if (!finalText.trim()) return;
+        let step = 0;
+        let last = finalText;
+
+        const tick = () => {
+            // si el cambio de idioma (u otra cosa) reescribio el texto, se corta
+            if (el.textContent !== last) return;
+            const revealed = Math.floor((step / STEPS) * finalText.length);
+            let out = '';
+            for (let i = 0; i < finalText.length; i++) {
+                const ch = finalText[i];
+                out += (i < revealed || ch === ' ') ? ch : GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+            }
+            el.textContent = out;
+            last = out;
+            step++;
+            if (step <= STEPS) setTimeout(tick, 32);
+            else el.textContent = finalText;
+        };
+        tick();
+    }
+
+    const io = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            io.unobserve(entry.target);
+            scramble(entry.target);
+        });
+    }, { threshold: 0.8 });
+
+    document.querySelectorAll('.block-title').forEach(el => io.observe(el));
+}
+
+// Spotlight: el brillo de la tarjeta sigue al puntero (ver Spotlight Card).
+function initCardSpotlight() {
+    document.querySelectorAll('.work-item').forEach(card => {
+        card.addEventListener('pointermove', e => {
+            const r = card.getBoundingClientRect();
+            card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+            card.style.setProperty('--my', `${e.clientY - r.top}px`);
+        });
+    });
+}
+
+// Chispas de pixeles al hacer clic (ver Click Spark).
+function initClickSpark() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const COUNT = 8;
+    document.addEventListener('pointerdown', e => {
+        if (e.button !== 0) return;
+        for (let i = 0; i < COUNT; i++) {
+            const angle = (Math.PI * 2 * i) / COUNT + Math.random() * 0.4;
+            const dist = 18 + Math.random() * 16;
+            const dot = document.createElement('span');
+            dot.className = 'pixel-spark';
+            dot.style.left = `${e.clientX - 2}px`;
+            dot.style.top = `${e.clientY - 2}px`;
+            document.body.appendChild(dot);
+            dot.animate([
+                { transform: 'translate(0, 0)', opacity: 1 },
+                { transform: `translate(${Math.cos(angle) * dist}px, ${Math.sin(angle) * dist}px)`, opacity: 0 }
+            ], { duration: 480, easing: 'steps(6, end)' }).onfinish = () => dot.remove();
+        }
+    });
+}
+
 function initNavSpy() {
     const sections = document.querySelectorAll('section[id]');
     const links = document.querySelectorAll('.nav-link');
@@ -283,7 +381,7 @@ const translations = {
         exp_brinks_b2: 'Validación de registros y conciliación de información.',
         projects_eyebrow: '// builds',
         projects_title: 'Proyectos',
-        projects_lead: 'Suite <strong>ST2</strong> para la mesa de ayuda, más un proyecto personal. Iniciativa interna; no es un producto de Thomson Reuters.',
+        projects_lead: 'Suite <strong>ST2</strong> para la mesa de ayuda, más dos juegos personales. Iniciativa interna; no es un producto de Thomson Reuters.',
         projects_disclaimer: 'Las herramientas ST2 no representan productos ni posiciones oficiales de Thomson Reuters.',
         group_st2: 'Suite ST2',
         group_personal: 'Personal',
@@ -316,7 +414,8 @@ const translations = {
         proj_game_badge: 'Personal',
         proj_game_p1: 'Runner en el navegador inspirado en el dino de Chrome, ambientado en la oficina: pasillo, mails, tickets y reuniones. JavaScript y Canvas 2D.',
         proj_bej_title: 'ST² Bejermancia',
-        proj_bej_p1: 'RPG de combate automático en pixel art, dentro de la suite ST2: armá tu equipo, mejorá el equipamiento y avanzá por 6 actos y 4 dificultades, con ranking. Sin cuenta: solo un nombre.',
+        proj_bej_p1: 'RPG idle de combate automático en pixel art, dentro de la suite ST2: armás un grupo de hasta 3 héroes (8 clases, de caballero y hechicera a cocinero y pescador) que pelea solo mientras progresás. Hecho a mano en JavaScript, sin motor ni librerías: unas 9.500 líneas sobre Canvas 2D.',
+        proj_bej_p2: '240 stages en 4 dificultades (Normal, Pesadilla, Infierno y Tormento), 6 actos por dificultad con jefes y un acto final secreto. Botín en 10 rarezas con afijos y equipamiento por ranura, mascotas, habilidades y progreso offline de hasta 8 horas. Escenas de historia con voz, música y efectos generados con IA, y ranking online: sin cuenta, solo un nombre.',
         contact_eyebrow: '// contacto',
         contact_title: 'Contacto',
         contact_subtitle: 'Consultas técnicas, herramientas de soporte u oportunidades en IT.',
@@ -376,7 +475,7 @@ const translations = {
         exp_brinks_b2: 'Record validation and information reconciliation.',
         projects_eyebrow: '// builds',
         projects_title: 'Projects',
-        projects_lead: '<strong>ST2</strong> suite for the help desk, plus a personal project. Internal initiative; not a Thomson Reuters product.',
+        projects_lead: '<strong>ST2</strong> suite for the help desk, plus two personal games. Internal initiative; not a Thomson Reuters product.',
         projects_disclaimer: 'ST2 tools do not represent official Thomson Reuters products or positions.',
         group_st2: 'ST2 Suite',
         group_personal: 'Personal',
@@ -409,7 +508,8 @@ const translations = {
         proj_game_badge: 'Personal',
         proj_game_p1: 'Browser runner inspired by Chrome\'s dino game, set in the office: hallway, emails, tickets and meetings. JavaScript and Canvas 2D.',
         proj_bej_title: 'ST² Bejermancia',
-        proj_bej_p1: 'Pixel-art auto-battler RPG inside the ST2 suite: build your party, upgrade gear and push through 6 acts and 4 difficulties, with a ranking. No account needed: just a name.',
+        proj_bej_p1: 'Idle auto-battler RPG in pixel art, inside the ST2 suite: you build a party of up to 3 heroes (8 classes, from knight and sorceress to chef and fisherman) that fights on its own while you progress. Hand-written JavaScript, no engine or libraries: about 9,500 lines on Canvas 2D.',
+        proj_bej_p2: '240 stages across 4 difficulties (Normal, Nightmare, Inferno and Torment), 6 acts per difficulty with bosses and a secret final act. Loot in 10 rarities with affixes and per-slot gear, pets, skills and up to 8 hours of offline progress. Story scenes with voice acting, music and sound effects generated with AI, and an online ranking: no account, just a name.',
         contact_eyebrow: '// contact',
         contact_title: 'Contact',
         contact_subtitle: 'Technical queries, support tooling or IT opportunities.',
