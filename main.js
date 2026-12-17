@@ -190,7 +190,7 @@ function initAvatarSpin() {
     if (!scene || !trigger) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    const SPIN_MS = 1200;
+    const SPIN_MS = 1800;
     function spin() {
         if (scene.classList.contains('is-spinning')) return;
         scene.classList.add('is-spinning');
