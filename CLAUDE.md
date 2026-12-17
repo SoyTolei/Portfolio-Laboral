@@ -32,8 +32,8 @@ npx --yes serve .
 | `.github/workflows/pages.yml` | Deploy automatico a GitHub Pages |
 | `tools/` | Scripts sueltos (`speedup_st2_bat.py`). No son parte del sitio |
 | `assets/projects/` | Miniaturas SVG de los proyectos; `media/` tiene portadas y videos `.mp4` de hover (`<video data-src>`, no GIF: pesaban ~41 MB) |
-| `assets/avatar/` | Avatar pixel art del hero (personaje basado en la ilustracion de Leonel + PC retro): `tolei-pc.png` (2 cuadros, cursor) y `tolei-idle.png` (4 cuadros, respiracion) y `tolei-spin.png` (8 direcciones, vuelta completa al cargar y al hacer hover). Se apilan como capas y se animan con CSS `steps` (`.avatar-scene`, JS en `initAvatarSpin`). Hechos con PixelLab |
-| `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` | Icono pixel art (cara de Tolei sobre naranja, hecho con PixelLab, 32x32 nativo). El PNG de 32 tambien se usa en el encabezado (`.brand-icon`). `carta/` solo usa el SVG |
+| `assets/avatar/` | Avatar pixel art del hero (personaje = dibujo pixel art de Leonel con gorra Chesterfield, sprite nativo 55x123 recuperado de su ilustracion; + PC retro). **El avatar tiene que ser ese dibujo, no regenerarlo ni reemplazarlo**: `tolei-pc.png` (2 cuadros, cursor) y `tolei-idle.png` (4 cuadros, respiracion) y `tolei-spin.png` (8 direcciones, vuelta completa al cargar y al hacer hover). Se apilan como capas y se animan con CSS `steps` (`.avatar-scene`, JS en `initAvatarSpin`). Hechos con PixelLab |
+| `favicon.svg`, `favicon-48.png`, `apple-touch-icon.png` | Icono pixel art (cabeza del sprite de Tolei sobre naranja, 48x48 nativo). El PNG de 32 tambien se usa en el encabezado (`.brand-icon`). `carta/` solo usa el SVG |
 | `assets/logos/` | Logos de empleadores |
 | `CNAME`, `.nojekyll` | Dominio `tolei.dev` y desactivar Jekyll. No tocar |
 | `leonel-photo.png`, `bejerman-project.png` | Imagenes sueltas en la raiz (revisar si siguen en uso) |

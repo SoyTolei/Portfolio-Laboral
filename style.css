@@ -610,14 +610,14 @@ a { color: inherit; }
 /* Avatar pixel art: dos capas (PC + personaje) animadas con sprite sheets */
 .avatar-scene {
     --scene-w: 152px;
-    --scene-h: 191px;
+    --scene-h: 159px;
     position: absolute;
     z-index: 1;
     left: 50%;
-    top: 51%;
+    top: 50%;
     width: var(--scene-w);
     height: var(--scene-h);
-    transform: translate(-50%, -50%) scale(1.1);
+    transform: translate(-50%, -50%) scale(1.4);
     image-rendering: pixelated;
 }
 
